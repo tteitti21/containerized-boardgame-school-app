@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+
+cbc_env_windows/
+.venv/
+venv/
+env/
+ll_env/
+
+.git/
+.gitignore
+
+Dockerfile
+.dockerignore

@@ -1,0 +1,35 @@
+{% extends "boardgame_app/base.html" %} 
+
+{% block page_header %}
+    <div class="jumbotron" style="background-color: #5c7b4a">
+        <h1 class="display-3" style="color: #1c1c1c; text-align: center;"> Boardgame Loans</h1>
+
+        <p class="lead" style="color: #1c1c1c; text-align: center;">Helps you keep track of your games, borrow games and write reviews about them.
+        </p>
+
+        {% if user.is_authenticated %}
+        <a class="btn btn-lg btn-primary" style="width: 35%; background-color: transparent; border-color: transparent"></a>
+
+        <a class="btn btn-lg btn-primary" href="{% url 'boardgame_app:games' %}"
+            role="button" style="border-radius: 20px; 
+            background-color: black; border-color:transparent; width: 30%;">Search boardgames &raquo;</a>
+
+        <a class="btn btn-lg btn-primary" style="width: 30%; background-color: transparent; border-color: transparent"></a>
+
+        {% else %}
+
+        <a class="btn btn-lg btn-primary" style="width: 30%; background-color: transparent; border-color: transparent"></a>
+
+        <a class="btn btn-lg btn-primary" href="{% url 'users:register' %}"
+            role="button" style="border-radius: 20px; 
+            background-color: black; border-color:transparent; width: 18%; font-size: 100%;">Register &raquo;</a>
+
+        <a class="btn btn-lg btn-primary" href="{% url 'users:login' %}" 
+            role="button" style="border-radius: 20px; 
+            background-color: black; border-color:transparent; width: 15%; font-size: 100%;">Login &raquo;</a>
+
+        <a class="btn btn-lg btn-primary" style="width: 35%; background-color: transparent; border-color: transparent"></a>
+        {% endif %}
+    </div>
+
+{% endblock page_header %}

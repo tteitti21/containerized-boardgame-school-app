@@ -1,0 +1,47 @@
+{% extends "boardgame_app/base.html" %}
+{% block page_header %}
+  <h2><a href="{% url 'boardgame_app:games' %}">Boardgames</a></h2>
+  <h3> {{ game }} </h3>
+  <h4> Players: {{ game.players }}, Play time: {{ game.play_time }}, Age limit: {{ game.age_limit }}</h4>
+{% endblock page_header%}
+{% block content %}
+  {% for record in loan_records %}
+    <div class="card mb-3">
+      <h4 class="card-header">
+        Loaned by: {{ record.loaned_to }}. 
+        {% if not record.is_returned %}
+          Date loaned: {{ record.date_added|date:'M d, Y H:i' }}
+        {% else %}
+          Date reviewed: {{ record.date_modified|date:'M d, Y H:i' }}
+        {% endif %}
+        <small>
+          {% if request.user == record.loaned_to %}
+            {% if forloop.last and game.is_loaned %} 
+              - <a href="{% url 'boardgame_app:return_game' record.id %}">Return & Review game</a>
+            {% else %}          
+              - <a href="{% url 'boardgame_app:edit_record' record.id %}">Edit review</a>
+            {% endif %} 
+          {% endif %}
+        </small>
+      </h4>
+      <div class="card-body">
+        {{ record.message }}
+      </div>
+    </div>
+  {% empty %}
+      <h4>Nobody has loaned this game yet.</h4>
+  {% endfor %}
+  {% if not game.is_loaned %}
+    {% if user.is_authenticated %}
+      {% if count < 3 %}
+        <a class="btn btn-lg btn-primary" role="button" style="border-radius: 20px; background-color: gray; border-color:transparent; width: 30%;" href="{% url 'boardgame_app:new_record' game.id %}">
+          Loan the game &raquo;
+        </a>
+      {% else %}
+        <h5>You can't loan <b>more than 3</b> boardgames at a time.</h5>
+      {% endif %}
+    {% else %}
+    <h5>You must be <b>logged in</b> to loan the game</h5>
+    {% endif %}
+  {% endif %}
+{% endblock content %}
